@@ -240,22 +240,10 @@
                 </div>
 
                 <!-- Mesej Ralat / Status Firebase Auth -->
-                <div id="auth-error-box" class="hidden mb-3.5 bg-coklat-100 border-2 border-coklat-400 rounded-2xl p-3.5 text-xs font-bold text-coklat-900 space-y-2.5">
+                <div id="auth-error-box" class="hidden mb-3.5 bg-coklat-100 border-2 border-coklat-400 rounded-2xl p-3.5 text-xs font-bold text-coklat-900">
                     <div class="flex items-start gap-2">
                         <span class="text-base shrink-0">⚠️</span>
                         <span id="auth-error-text" class="flex-1 leading-relaxed"></span>
-                    </div>
-                    <div id="auth-domain-helper" class="hidden pt-2 border-t border-coklat-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <span class="text-[11px] text-coklat-700 shrink-0">Domain semasa:</span>
-                            <code id="current-origin-code" class="bg-white px-2 py-0.5 rounded-lg border border-coklat-300 text-[11px] font-mono text-biru-900 truncate"></code>
-                            <button type="button" id="btn-copy-domain" class="btn-cute btn-krim px-2 py-1 rounded-lg text-[10px] font-bold shrink-0 cursor-pointer">
-                                Salin 📋
-                            </button>
-                        </div>
-                        <button type="button" id="btn-guest-preview" class="btn-cute btn-biru px-3 py-1.5 rounded-xl text-[11px] font-display font-bold shrink-0 cursor-pointer">
-                            Masuk Mod Pratonton 🚀
-                        </button>
                     </div>
                 </div>
 
@@ -2771,52 +2759,11 @@
                         } else {
                             console.error('Auth error:', err);
                         }
-                        showAuthError(translateFirebaseError(err.code), err.code === 'auth/unauthorized-domain');
+                        showAuthError(translateFirebaseError(err.code));
                     } finally {
                         submitBtn.disabled = false;
                         submitText.textContent = originalText;
                     }
-                });
-            }
-
-            // Kesan automatik jika dijalankan di dalam iframe/domain pratinjau tidak berdaftar
-            const currentHostOnLoad = window.location.hostname || '';
-            const isKnownAuthorized = currentHostOnLoad === 'localhost'
-                || currentHostOnLoad === '127.0.0.1'
-                || currentHostOnLoad.endsWith('.firebaseapp.com')
-                || currentHostOnLoad.endsWith('.web.app');
-            if (!isKnownAuthorized && currentHostOnLoad) {
-                showAuthError(
-                    `Domain pratonton (${currentHostOnLoad}) belum didaftarkan di Firebase Console > Authentication > Settings > Authorized domains. Salin domain di bawah untuk tambah di Firebase, atau klik "Masuk Mod Pratonton" untuk terus menguji sistem.`,
-                    true
-                );
-            }
-
-            // Butang Salin Domain & Mod Pratonton (jika auth/unauthorized-domain berlaku)
-            const btnCopyDomain = document.getElementById('btn-copy-domain');
-            if (btnCopyDomain) {
-                btnCopyDomain.addEventListener('click', () => {
-                    const host = window.location.hostname || window.location.origin;
-                    const ta = document.createElement('textarea');
-                    ta.value = host;
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    try {
-                        document.execCommand('copy');
-                        showToast(`Domain "${host}" disalin! Tampal di Firebase > Authorized domains.`, '📋', 'biru');
-                    } catch (_) {}
-                    document.body.removeChild(ta);
-                });
-            }
-
-            const btnGuestPreview = document.getElementById('btn-guest-preview');
-            if (btnGuestPreview) {
-                btnGuestPreview.addEventListener('click', () => {
-                    showAuthError('');
-                    enterDashboard({ displayName: 'Usahawan Pratonton', email: 'pratonton@ikira3.my' }, true);
-                    showToast('Masuk dalam Mod Pratonton! Daftarkan domain di Firebase untuk Cloud penuh.', '🚀', 'biru');
                 });
             }
 
@@ -2853,7 +2800,7 @@
                         } else {
                             console.error('Google Sign-In error:', err);
                         }
-                        showAuthError(translateFirebaseError(err.code), err.code === 'auth/unauthorized-domain');
+                        showAuthError(translateFirebaseError(err.code));
                     } finally {
                         btnGoogleLogin.disabled = false;
                         if (googleText) googleText.textContent = 'Log Masuk dengan Google';
