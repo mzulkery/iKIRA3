@@ -240,9 +240,23 @@
                 </div>
 
                 <!-- Mesej Ralat / Status Firebase Auth -->
-                <div id="auth-error-box" class="hidden mb-3.5 bg-coklat-100 border-2 border-coklat-400 rounded-2xl p-3 text-xs font-bold text-coklat-900 flex items-start gap-2">
-                    <span class="text-base shrink-0">⚠️</span>
-                    <span id="auth-error-text" class="flex-1"></span>
+                <div id="auth-error-box" class="hidden mb-3.5 bg-coklat-100 border-2 border-coklat-400 rounded-2xl p-3.5 text-xs font-bold text-coklat-900 space-y-2.5">
+                    <div class="flex items-start gap-2">
+                        <span class="text-base shrink-0">⚠️</span>
+                        <span id="auth-error-text" class="flex-1 leading-relaxed"></span>
+                    </div>
+                    <div id="auth-domain-helper" class="hidden pt-2 border-t border-coklat-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-[11px] text-coklat-700 shrink-0">Domain semasa:</span>
+                            <code id="current-origin-code" class="bg-white px-2 py-0.5 rounded-lg border border-coklat-300 text-[11px] font-mono text-biru-900 truncate"></code>
+                            <button type="button" id="btn-copy-domain" class="btn-cute btn-krim px-2 py-1 rounded-lg text-[10px] font-bold shrink-0 cursor-pointer">
+                                Salin 📋
+                            </button>
+                        </div>
+                        <button type="button" id="btn-guest-preview" class="btn-cute btn-biru px-3 py-1.5 rounded-xl text-[11px] font-display font-bold shrink-0 cursor-pointer">
+                            Masuk Mod Pratonton 🚀
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Borang Log Masuk / Daftar -->
@@ -698,7 +712,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Baris 3: Pembahagian Kos Buruh & Overhed Ikut Bilangan Menu Kedai -->
+                                <!-- Baris 3: Pembahagian Kos Bahan, Buruh & Overhed Ikut Bilangan Menu Kedai -->
                                 <div class="pt-3 border-t border-dashed border-coklat-200">
                                     <div class="bg-gradient-to-r from-biru-50/80 to-coklat-50/80 border border-biru-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                         <div>
@@ -706,7 +720,7 @@
                                                 <span>🍽️ Bilangan Menu di Kedai Anda</span>
                                             </label>
                                             <p class="text-[11px] text-coklat-700 mt-0.5">
-                                                Kos Buruh &amp; Overhed sebulan akan dibahagi sama rata (<strong id="p1-share-formula-text">÷ 1 menu</strong>) untuk menu ini.
+                                                Kos Bahan Mentah, Buruh &amp; Overhed sebulan akan dibahagi sama rata (<strong id="p1-share-formula-text">÷ 1 menu</strong>) untuk menu ini.
                                             </p>
                                         </div>
                                         <div class="flex items-center gap-2 shrink-0">
@@ -735,11 +749,16 @@
                                     <span class="bg-biru-100 text-biru-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">🥣</span>
                                     B. Senarai Bahan Mentah (Sebulan)
                                 </h3>
-                                <span class="text-xs font-extrabold text-biru-900 bg-biru-100 px-3 py-1 rounded-xl border border-biru-300">
-                                    Jumlah: <span id="mat-list-subtotal">RM 0.00</span>
-                                </span>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
+                                        Jumlah Kedai: <span id="mat-list-subtotal">RM 0.00</span>
+                                    </span>
+                                    <span id="mat-share-badge" class="hidden text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
+                                        Bahagian Menu (<span id="mat-share-div">÷1</span>): <span id="mat-share-subtotal">RM 0.00</span>
+                                    </span>
+                                </div>
                             </div>
-                            <p class="text-xs text-coklat-600 mb-3">Masukkan bahan mentah yang dibeli untuk pengeluaran sebulan (Unit/Kuantiti × Harga Seunit).</p>
+                            <p class="text-xs text-coklat-600 mb-3">Masukkan bahan mentah yang dibeli untuk pengeluaran sebulan (akan dibahagi dengan bilangan menu kedai).</p>
 
                             <!-- Header Lajur Kemas (Desktop) -->
                             <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-2.5 pb-1.5 text-[11px] font-bold text-coklat-600 uppercase tracking-wider">
@@ -849,7 +868,7 @@
                                 <div class="flex justify-between items-center">
                                     <span class="text-coklat-700 flex items-center gap-2">
                                         <span class="w-2.5 h-2.5 rounded-full bg-biru-600 inline-block"></span>
-                                        Jumlah Bahan Mentah
+                                        <span>Bahagian Bahan Mentah <span id="res-mat-share-note" class="text-[11px] font-bold text-biru-700"></span></span>
                                     </span>
                                     <span id="res-mat-total" class="font-bold text-coklat-900">RM 0.00</span>
                                 </div>
@@ -1394,33 +1413,47 @@
             const isCoklat = theme === 'coklat' || theme === 'krim';
             toast.className = `pointer-events-auto rounded-2xl px-4 py-3 shadow-lg border-2 flex items-center gap-2.5 text-xs sm:text-sm font-bold tab-animate ${
                 isCoklat
-                    ? 'bg-coklat-50 border-coklat-400 text-coklat-900'
-                    : 'bg-biru-50 border-biru-400 text-biru-900'
+                    ? 'bg-coklat-100 border-coklat-400 text-coklat-900'
+                    : 'bg-white border-biru-400 text-biru-900'
             }`;
             toast.innerHTML = `<span class="text-base shrink-0">${icon}</span><span class="flex-1">${escapeHtml(message)}</span>`;
             container.appendChild(toast);
 
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.25s ease';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.25s ease';
                 setTimeout(() => toast.remove(), 260);
-            }, 3000);
+            }, 3400);
         }
 
-        function showAuthError(msg) {
+        function showAuthError(msg, isUnauthorizedDomain = false) {
             const box = document.getElementById('auth-error-box');
             const text = document.getElementById('auth-error-text');
+            const domainHelper = document.getElementById('auth-domain-helper');
+            const originCode = document.getElementById('current-origin-code');
             if (!box || !text) return;
             if (!msg) {
                 box.classList.add('hidden');
                 text.textContent = '';
+                if (domainHelper) domainHelper.classList.add('hidden');
             } else {
                 text.textContent = msg;
                 box.classList.remove('hidden');
+                if (domainHelper && originCode) {
+                    if (isUnauthorizedDomain) {
+                        const host = window.location.hostname || window.location.origin;
+                        originCode.textContent = host;
+                        domainHelper.classList.remove('hidden');
+                    } else {
+                        domainHelper.classList.add('hidden');
+                    }
+                }
             }
         }
 
         function translateFirebaseError(code) {
+            const currentHost = window.location.hostname || 'domain-anda';
             switch (code) {
                 case 'auth/invalid-email':
                     return 'Format alamat emel tidak sah. Sila semak semula.';
@@ -1435,7 +1468,7 @@
                 case 'auth/too-many-requests':
                     return 'Terlalu banyak cubaan log masuk. Sila tunggu sebentar dan cuba lagi.';
                 case 'auth/unauthorized-domain':
-                    return 'Domain laman web ini belum didaftarkan di Firebase Authentication > Settings > Authorized domains.';
+                    return `Domain (${currentHost}) belum didaftarkan di Firebase Console > Authentication > Settings > Authorized domains. Salin domain di bawah dan tambah di Firebase, atau gunakan Mod Pratonton.`;
                 case 'auth/network-request-failed':
                     return 'Tiada sambungan internet. Sila semak rangkaian anda.';
                 case 'auth/popup-closed-by-user':
@@ -1552,15 +1585,6 @@
                 return;
             }
 
-            const existing = state.menus.find(m => m.name.toLowerCase() === name.toLowerCase());
-            if (existing) {
-                state.productName = existing.name;
-                renderProductDropdown();
-                document.getElementById('modal-add-menu').classList.add('hidden');
-                showToast(`Menu "${state.productName}" dipilih!`, '🧁', 'biru');
-                return;
-            }
-
             const newId = 'menu-' + Date.now();
             const newMenuObj = {
                 id: newId,
@@ -1570,9 +1594,9 @@
             };
 
             state.productName = name;
-            document.getElementById('modal-add-menu').classList.add('hidden');
+            document.getElementById('modal-add-menu')?.classList.add('hidden');
 
-            if (state.currentUser) {
+            if (state.currentUser && !state.currentUser.isGuest) {
                 try {
                     await setDoc(doc(db, 'users', state.currentUser.uid, 'menus', newId), newMenuObj);
                     showToast(`Menu "${name}" disimpan ke awan!`, '☁️', 'biru');
@@ -1580,6 +1604,10 @@
                     console.error(err);
                     showToast('Ralat menyimpan menu ke awan.', '⚠️', 'coklat');
                 }
+            } else {
+                state.menus.push(newMenuObj);
+                renderProductDropdown();
+                showToast(`Menu "${name}" ditambah (Mod Pratonton).`, '🧁', 'biru');
             }
         }
 
@@ -1595,7 +1623,7 @@
             const remaining = state.menus.filter(m => m.id !== targetMenu.id);
             state.productName = remaining[0]?.name || 'Produk / Servis Utama';
 
-            if (state.currentUser && targetMenu.id !== 'def-1') {
+            if (state.currentUser && !state.currentUser.isGuest && targetMenu.id !== 'def-1') {
                 try {
                     await deleteDoc(doc(db, 'users', state.currentUser.uid, 'menus', targetMenu.id));
                     showToast(`Menu "${removedName}" telah dipadam dari awan.`, '🗑️', 'coklat');
@@ -1610,16 +1638,20 @@
             }
         }
 
-        function enterDashboard(user) {
-            state.currentUser = user;
+        function enterDashboard(user, isGuest = false) {
+            state.currentUser = isGuest ? { ...user, isGuest: true } : user;
             const bizName = user.displayName || (user.email ? user.email.split('@')[0] : 'Usahawan iKIRA3');
 
             const nameEl = document.getElementById('user-display-name');
             const subEl = document.getElementById('user-sub-info');
             const avatarEl = document.getElementById('user-avatar-circle');
+            const statusBadge = document.getElementById('auth-status-badge');
 
             if (nameEl) nameEl.textContent = bizName;
-            if (subEl) subEl.textContent = user.email || 'Akaun Awan iKIRA3';
+            if (subEl) subEl.textContent = isGuest ? 'Mod Pratonton Tempatan (Sandbox)' : (user.email || 'Akaun Awan iKIRA3');
+            if (statusBadge) {
+                statusBadge.textContent = isGuest ? '🧪 Mod Pratonton' : '☁️ Cloud Aktif';
+            }
             if (avatarEl) {
                 if (user.photoURL) {
                     avatarEl.innerHTML = `<img src="${escapeHtml(user.photoURL)}" alt="Profil" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full" onerror="this.parentElement.textContent='${escapeHtml(bizName.charAt(0).toUpperCase())}'">`;
@@ -1630,7 +1662,12 @@
 
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('dashboard-screen').style.display = 'block';
-            syncUserDataListeners(user);
+            if (!isGuest) {
+                syncUserDataListeners(user);
+            } else {
+                renderProductDropdown();
+                updateSavedCountBadge();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1643,6 +1680,13 @@
                 if (state.unsubscribeRecords) {
                     state.unsubscribeRecords();
                     state.unsubscribeRecords = null;
+                }
+                if (state.currentUser?.isGuest) {
+                    state.currentUser = null;
+                    document.getElementById('dashboard-screen').style.display = 'none';
+                    document.getElementById('login-screen').style.display = 'flex';
+                    showToast('Keluar daripada Mod Pratonton.', '👋', 'coklat');
+                    return;
                 }
                 await signOut(auth);
                 showToast('Anda telah log keluar dari akaun.', '👋', 'coklat');
@@ -1946,7 +1990,7 @@
             const shareFormulaEl = document.getElementById('p1-share-formula-text');
             if (shareFormulaEl) shareFormulaEl.textContent = `÷ ${menuShareCount} menu`;
 
-            const matTotal = state.materials.reduce((sum, item) => {
+            const rawMatTotal = state.materials.reduce((sum, item) => {
                 const qty = Math.max(0, parseFloat(item.qty) || 0);
                 const cost = Math.max(0, parseFloat(item.cost) || 0);
                 return sum + (qty * cost);
@@ -1955,6 +1999,7 @@
             const rawLabTotal = state.labors.reduce((sum, item) => sum + getLaborItemMonthlyCost(item), 0);
             const rawOvhTotal = state.overheads.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
 
+            const matTotal = rawMatTotal / menuShareCount;
             const labTotal = rawLabTotal / menuShareCount;
             const ovhTotal = rawOvhTotal / menuShareCount;
 
@@ -1965,17 +2010,24 @@
             state.calculatedMatUnitCost = matTotal / units;
             state.calculatedOvhTotal = ovhTotal;
 
-            document.getElementById('mat-list-subtotal').textContent = formatRM(matTotal);
+            document.getElementById('mat-list-subtotal').textContent = formatRM(rawMatTotal);
             document.getElementById('lab-list-subtotal').textContent = formatRM(rawLabTotal);
             const ovhSubEl = document.getElementById('ovh-list-subtotal');
             if (ovhSubEl) ovhSubEl.textContent = formatRM(rawOvhTotal);
 
+            const matShareBadge = document.getElementById('mat-share-badge');
             const labShareBadge = document.getElementById('lab-share-badge');
             const ovhShareBadge = document.getElementById('ovh-share-badge');
+            const matNote = document.getElementById('res-mat-share-note');
             const labNote = document.getElementById('res-lab-share-note');
             const ovhNote = document.getElementById('res-ovh-share-note');
 
             if (menuShareCount > 1) {
+                if (matShareBadge) {
+                    matShareBadge.classList.remove('hidden');
+                    document.getElementById('mat-share-div').textContent = `÷${menuShareCount}`;
+                    document.getElementById('mat-share-subtotal').textContent = formatRM(matTotal);
+                }
                 if (labShareBadge) {
                     labShareBadge.classList.remove('hidden');
                     document.getElementById('lab-share-div').textContent = `÷${menuShareCount}`;
@@ -1986,11 +2038,14 @@
                     document.getElementById('ovh-share-div').textContent = `÷${menuShareCount}`;
                     document.getElementById('ovh-share-subtotal').textContent = formatRM(ovhTotal);
                 }
+                if (matNote) matNote.textContent = `(÷ ${menuShareCount} menu)`;
                 if (labNote) labNote.textContent = `(÷ ${menuShareCount} menu)`;
                 if (ovhNote) ovhNote.textContent = `(÷ ${menuShareCount} menu)`;
             } else {
+                if (matShareBadge) matShareBadge.classList.add('hidden');
                 if (labShareBadge) labShareBadge.classList.add('hidden');
                 if (ovhShareBadge) ovhShareBadge.classList.add('hidden');
+                if (matNote) matNote.textContent = '';
                 if (labNote) labNote.textContent = '';
                 if (ovhNote) ovhNote.textContent = '';
             }
@@ -2095,6 +2150,15 @@
             };
 
             try {
+                if (state.currentUser.isGuest) {
+                    const idx = state.savedRecords.findIndex(r => r.id === recordId);
+                    if (idx >= 0) state.savedRecords[idx] = recordPayload;
+                    else state.savedRecords.unshift(recordPayload);
+                    updateSavedCountBadge();
+                    state.editingFullRecordId = null;
+                    showToast(`Rekod "${recordPayload.productName}" disimpan dalam Mod Pratonton!`, '🧪', 'biru');
+                    return;
+                }
                 await setDoc(doc(db, 'users', state.currentUser.uid, 'records', recordId), recordPayload);
                 state.editingFullRecordId = null;
                 if (isUpdate) {
@@ -2653,12 +2717,57 @@
                             showToast('Berjaya log masuk ke akaun awan anda!', '🎉', 'biru');
                         }
                     } catch (err) {
-                        console.error('Auth error:', err);
-                        showAuthError(translateFirebaseError(err.code));
+                        if (err.code === 'auth/unauthorized-domain') {
+                            console.warn('Domain belum didaftarkan di Firebase Authorized domains:', window.location.hostname || window.location.origin);
+                        } else {
+                            console.error('Auth error:', err);
+                        }
+                        showAuthError(translateFirebaseError(err.code), err.code === 'auth/unauthorized-domain');
                     } finally {
                         submitBtn.disabled = false;
                         submitText.textContent = originalText;
                     }
+                });
+            }
+
+            // Kesan automatik jika dijalankan di dalam iframe/domain pratinjau tidak berdaftar
+            const currentHostOnLoad = window.location.hostname || '';
+            const isKnownAuthorized = currentHostOnLoad === 'localhost'
+                || currentHostOnLoad === '127.0.0.1'
+                || currentHostOnLoad.endsWith('.firebaseapp.com')
+                || currentHostOnLoad.endsWith('.web.app');
+            if (!isKnownAuthorized && currentHostOnLoad) {
+                showAuthError(
+                    `Domain pratonton (${currentHostOnLoad}) belum didaftarkan di Firebase Console > Authentication > Settings > Authorized domains. Salin domain di bawah untuk tambah di Firebase, atau klik "Masuk Mod Pratonton" untuk terus menguji sistem.`,
+                    true
+                );
+            }
+
+            // Butang Salin Domain & Mod Pratonton (jika auth/unauthorized-domain berlaku)
+            const btnCopyDomain = document.getElementById('btn-copy-domain');
+            if (btnCopyDomain) {
+                btnCopyDomain.addEventListener('click', () => {
+                    const host = window.location.hostname || window.location.origin;
+                    const ta = document.createElement('textarea');
+                    ta.value = host;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast(`Domain "${host}" disalin! Tampal di Firebase > Authorized domains.`, '📋', 'biru');
+                    } catch (_) {}
+                    document.body.removeChild(ta);
+                });
+            }
+
+            const btnGuestPreview = document.getElementById('btn-guest-preview');
+            if (btnGuestPreview) {
+                btnGuestPreview.addEventListener('click', () => {
+                    showAuthError('');
+                    enterDashboard({ displayName: 'Usahawan Pratonton', email: 'pratonton@ikira3.my' }, true);
+                    showToast('Masuk dalam Mod Pratonton! Daftarkan domain di Firebase untuk Cloud penuh.', '🚀', 'biru');
                 });
             }
 
@@ -2690,8 +2799,12 @@
                         const welcomeName = user.displayName || 'Usahawan iKIRA3';
                         showToast(`Berjaya log masuk dengan Google! Selamat datang, ${welcomeName}!`, '🎉', 'biru');
                     } catch (err) {
-                        console.error('Google Sign-In error:', err);
-                        showAuthError(translateFirebaseError(err.code));
+                        if (err.code === 'auth/unauthorized-domain') {
+                            console.warn('Google Sign-In memerlukan domain didaftarkan di Firebase Authorized domains:', window.location.hostname || window.location.origin);
+                        } else {
+                            console.error('Google Sign-In error:', err);
+                        }
+                        showAuthError(translateFirebaseError(err.code), err.code === 'auth/unauthorized-domain');
                     } finally {
                         btnGoogleLogin.disabled = false;
                         if (googleText) googleText.textContent = 'Log Masuk dengan Google';
@@ -2765,7 +2878,7 @@
                     if (shareInput) {
                         shareInput.value = totalMenus;
                         calculateTab1();
-                        showToast(`Kos Buruh & Overhed dibahagikan dengan ${totalMenus} menu berdaftar!`, '🍽️', 'biru');
+                        showToast(`Kos Bahan, Buruh & Overhed dibahagikan dengan ${totalMenus} menu berdaftar!`, '🍽️', 'biru');
                     }
                 });
             }
