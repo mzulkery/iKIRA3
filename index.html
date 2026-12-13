@@ -146,6 +146,26 @@
             animation: floaty 3.5s ease-in-out infinite;
         }
 
+        /* Elak auto-zoom pada iPhone / iPad semasa menaip input */
+        @media screen and (max-width: 1024px) {
+            input[type="text"],
+            input[type="number"],
+            input[type="email"],
+            input[type="password"],
+            select {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Bar skrol halus untuk navigasi tab di skrin kecil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button {
             -webkit-appearance: none;
@@ -161,7 +181,7 @@
     <!-- =================================================================== -->
     <!-- PAPARAN PENUH (100VH): HALAMAN LOG MASUK & SELAMAT DATANG iKIRA3    -->
     <!-- =================================================================== -->
-    <div id="login-screen" class="min-h-screen w-full relative overflow-hidden flex items-center justify-center p-4 sm:p-6">
+    <div id="login-screen" style="display: flex;" class="min-h-screen w-full relative overflow-hidden flex items-center justify-center p-4 sm:p-6">
         <!-- Latar Hiasan Bulatan Biru & Coklat -->
         <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-biru-200/60 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-coklat-200/70 blur-3xl"></div>
@@ -319,9 +339,9 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- KANDUNGAN DASHBOARD UTAMA (TERSEMBUNYI SEBELUM LOG MASUK)           -->
+    <!-- KANDUNGAN DASHBOARD UTAMA                                           -->
     <!-- =================================================================== -->
-    <div id="dashboard-screen" style="display: none;" class="pb-16">
+    <div id="dashboard-screen" style="display: none;" class="pb-20 sm:pb-16">
 
         <!-- MODAL: TAMBAH MENU / PRODUK BAHARU -->
         <div id="modal-add-menu" class="fixed inset-0 z-50 hidden bg-coklat-900/45 backdrop-blur-sm flex items-center justify-center p-4">
@@ -478,131 +498,131 @@
         </div>
 
         <!-- Header Utama Dashboard -->
-        <header class="pt-5 pb-4 px-4 sm:px-6 max-w-6xl mx-auto">
-            <!-- Bar Akaun & Rekod Tersimpan -->
-            <div class="cute-card rounded-2xl px-4 py-2.5 mb-3.5 flex flex-wrap items-center justify-between gap-3 border border-coklat-300 bg-white">
-                <div class="flex items-center gap-2.5">
-                    <div id="user-avatar-circle" class="w-9 h-9 rounded-full bg-biru-800 text-white font-display font-bold text-sm flex items-center justify-center border-2 border-coklat-300 shrink-0">
-                        U
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <span id="user-display-name" class="font-display font-bold text-sm text-coklat-900">Usahawan iKIRA3</span>
-                            <span id="auth-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-biru-100 text-biru-800 border border-biru-300">
-                                ☁️ Cloud Aktif
-                            </span>
+        <header class="pt-3.5 sm:pt-5 pb-3 sm:pb-4 px-3.5 sm:px-6 max-w-6xl mx-auto">
+            <!-- Bar Akaun & Rekod Tersimpan (Responsif Phone & iPad) -->
+            <div class="cute-card rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 mb-3 sm:mb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border border-coklat-300 bg-white">
+                <div class="flex items-center justify-between sm:justify-start gap-2.5 min-w-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="user-avatar-circle" class="w-9 h-9 rounded-full bg-biru-800 text-white font-display font-bold text-sm flex items-center justify-center border-2 border-coklat-300 shrink-0">
+                            U
                         </div>
-                        <p id="user-sub-info" class="text-[11px] text-coklat-600 truncate max-w-[220px] sm:max-w-xs">
-                            Papan Pemuka Kiraan Perniagaan
-                        </p>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span id="user-display-name" class="font-display font-bold text-sm text-coklat-900 truncate">Usahawan iKIRA3</span>
+                                <span id="auth-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-biru-100 text-biru-800 border border-biru-300 shrink-0">
+                                    ☁️ Cloud Aktif
+                                </span>
+                            </div>
+                            <p id="user-sub-info" class="text-[11px] text-coklat-600 truncate max-w-[240px] sm:max-w-xs">
+                                Papan Pemuka Kiraan Perniagaan
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Butang Rekod & Log Keluar -->
-                <div class="flex flex-wrap items-center gap-2">
+                <!-- Butang Rekod & Log Keluar (Grid Kemas di Phone, Baris di iPad/Desktop) -->
+                <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                     <button type="button" id="btn-open-records"
-                        class="btn-cute btn-biru-lembut px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-                        <span>📂 Rekod Tersimpan</span>
-                        <span id="saved-count-badge" class="bg-biru-800 text-white px-1.5 py-0.5 rounded-md text-[11px] font-extrabold">0</span>
+                        class="btn-cute btn-biru-lembut px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 cursor-pointer min-h-[38px] sm:min-h-0">
+                        <span class="truncate">📂 Rekod</span>
+                        <span id="saved-count-badge" class="bg-biru-800 text-white px-1.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold shrink-0">0</span>
                     </button>
 
                     <button type="button" id="btn-save-record-top"
-                        class="btn-cute btn-biru px-3.5 py-1.5 rounded-xl font-display font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-                        <span>💾 Simpan Rekod</span>
+                        class="btn-cute btn-biru px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-xl font-display font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 cursor-pointer min-h-[38px] sm:min-h-0">
+                        <span class="truncate">💾 Simpan</span>
                     </button>
 
                     <button type="button" id="btn-logout"
-                        class="btn-cute btn-coklat px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>Log Keluar</span>
+                        class="btn-cute btn-coklat px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 cursor-pointer min-h-[38px] sm:min-h-0">
+                        <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+                        <span class="truncate">Log Keluar</span>
                     </button>
                 </div>
             </div>
 
             <!-- Kad Utama Tajuk & Penunjuk Produk -->
-            <div class="cute-card rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4 border-b-4 border-coklat-300">
-                <div class="flex items-center gap-4 text-center md:text-left">
-                    <div class="logo-float w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-biru-700 to-coklat-700 flex items-center justify-center text-white shadow-md text-3xl shrink-0 border-2 border-coklat-200">
+            <div class="cute-card rounded-3xl p-4 sm:p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-3.5 sm:gap-4 border-b-4 border-coklat-300">
+                <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left w-full md:w-auto">
+                    <div class="logo-float w-13 h-13 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-biru-700 to-coklat-700 flex items-center justify-center text-white shadow-md text-2xl sm:text-3xl shrink-0 border-2 border-coklat-200 p-2.5 sm:p-0">
                         🧮
                     </div>
-                    <div>
-                        <div class="flex items-center justify-center md:justify-start gap-2">
-                            <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-biru-900">
+                    <div class="min-w-0">
+                        <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                            <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-biru-900">
                                 iKIRA3
                             </h1>
-                            <span class="bg-coklat-100 text-coklat-800 text-xs font-bold px-2.5 py-1 rounded-full border border-coklat-300">
+                            <span class="bg-coklat-100 text-coklat-800 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 sm:py-1 rounded-full border border-coklat-300">
                                 Kira Bijak ☕
                             </span>
                         </div>
-                        <p class="text-coklat-700 text-sm sm:text-base font-medium mt-0.5">
+                        <p class="text-coklat-700 text-xs sm:text-base font-medium mt-0.5 leading-snug">
                             Kira kos produk, titik pulang modal &amp; sasaran untung dengan mudah!
                         </p>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3 bg-biru-50/80 border border-biru-200 rounded-2xl px-4 py-2.5 shrink-0">
-                    <div class="text-left">
-                        <p class="text-[11px] font-bold text-coklat-600">Menu Aktif</p>
-                        <p id="header-product-name" class="font-display font-bold text-coklat-900 text-sm max-w-[160px] truncate">Produk / Servis Utama</p>
+                <!-- Ringkasan Menu Aktif & Kos Seunit (Penuh lebar di Phone/iPad Potret) -->
+                <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-3 bg-biru-50/80 border border-biru-200 rounded-2xl px-3.5 sm:px-4 py-2.5 shrink-0">
+                    <div class="text-left min-w-0 flex-1 md:flex-initial">
+                        <p class="text-[10px] sm:text-[11px] font-bold text-coklat-600 uppercase tracking-wide">Menu Aktif</p>
+                        <p id="header-product-name" class="font-display font-bold text-coklat-900 text-xs sm:text-sm max-w-[170px] sm:max-w-[200px] truncate">Produk / Servis Utama</p>
                     </div>
-                    <div class="text-right pl-3 border-l border-coklat-200">
-                        <p class="text-[11px] font-bold text-coklat-600">Kos Seunit</p>
-                        <p id="header-unit-cost" class="font-display font-bold text-biru-800 text-base">RM 0.00</p>
+                    <div class="text-right pl-3 border-l border-coklat-200 shrink-0">
+                        <p class="text-[10px] sm:text-[11px] font-bold text-coklat-600 uppercase tracking-wide">Kos Seunit</p>
+                        <p id="header-unit-cost" class="font-display font-bold text-biru-800 text-sm sm:text-base">RM 0.00</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Navigasi 3 Modul Utama (Tab Comel Biru & Coklat) -->
-            <nav class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4" aria-label="Menu Utama iKIRA3">
+            <!-- Navigasi 3 Modul Utama (Tab Comel Biru & Coklat - Responsif Phone & iPad) -->
+            <nav class="mt-4 sm:mt-5 grid grid-cols-3 md:grid-cols-3 gap-2 sm:gap-3 md:gap-4" aria-label="Menu Utama iKIRA3">
                 <button type="button" id="tab-btn-1"
-                    class="btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer">
-                    <div id="tab-badge-1" class="w-11 h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow-sm">
+                    class="btn-cute group rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-center sm:text-left border-2 transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer min-w-0">
+                    <div id="tab-badge-1" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-base sm:text-xl flex items-center justify-center shrink-0 shadow-sm">
                         1
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-base">🧁</span>
-                            <span class="font-display font-bold text-coklat-900 text-base sm:text-lg truncate">Kos Produk Seunit</span>
+                    <div class="min-w-0 w-full flex-1">
+                        <div class="flex items-center justify-center sm:justify-start gap-1">
+                            <span class="hidden sm:inline text-base">🧁</span>
+                            <span class="font-display font-bold text-coklat-900 text-xs sm:text-sm md:text-lg leading-tight line-clamp-2 sm:truncate">Kos Produk</span>
                         </div>
-                        <p class="text-xs text-coklat-600 truncate">Senarai bahan, buruh &amp; overhed</p>
+                        <p class="hidden md:block text-xs text-coklat-600 truncate">Senarai bahan, buruh &amp; overhed</p>
                     </div>
                 </button>
 
                 <button type="button" id="tab-btn-2"
-                    class="btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-coklat-400 cursor-pointer">
-                    <div id="tab-badge-2" class="w-11 h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-xl flex items-center justify-center shrink-0">
+                    class="btn-cute group rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-center sm:text-left border-2 transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-coklat-400 cursor-pointer min-w-0">
+                    <div id="tab-badge-2" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-base sm:text-xl flex items-center justify-center shrink-0">
                         2
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-base">⚖️</span>
-                            <span class="font-display font-bold text-coklat-800 text-base sm:text-lg truncate">Titik Pulang Modal</span>
+                    <div class="min-w-0 w-full flex-1">
+                        <div class="flex items-center justify-center sm:justify-start gap-1">
+                            <span class="hidden sm:inline text-base">⚖️</span>
+                            <span class="font-display font-bold text-coklat-800 text-xs sm:text-sm md:text-lg leading-tight line-clamp-2 sm:truncate">Pulang Modal</span>
                         </div>
-                        <p class="text-xs text-coklat-600 truncate">Kira had balik modal (TPM)</p>
+                        <p class="hidden md:block text-xs text-coklat-600 truncate">Kira had balik modal (TPM)</p>
                     </div>
                 </button>
 
                 <button type="button" id="tab-btn-3"
-                    class="btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer">
-                    <div id="tab-badge-3" class="w-11 h-11 rounded-xl bg-biru-100 text-biru-800 font-display font-bold text-xl flex items-center justify-center shrink-0">
+                    class="btn-cute group rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-center sm:text-left border-2 transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer min-w-0">
+                    <div id="tab-badge-3" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-biru-100 text-biru-800 font-display font-bold text-base sm:text-xl flex items-center justify-center shrink-0">
                         3
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-base">🎯</span>
-                            <span class="font-display font-bold text-coklat-800 text-base sm:text-lg truncate">Sasaran Untung</span>
+                    <div class="min-w-0 w-full flex-1">
+                        <div class="flex items-center justify-center sm:justify-start gap-1">
+                            <span class="hidden sm:inline text-base">🎯</span>
+                            <span class="font-display font-bold text-coklat-800 text-xs sm:text-sm md:text-lg leading-tight line-clamp-2 sm:truncate">Sasaran Untung</span>
                         </div>
-                        <p class="text-xs text-coklat-600 truncate">Capai impian jualan!</p>
+                        <p class="hidden md:block text-xs text-coklat-600 truncate">Capai impian jualan!</p>
                     </div>
                 </button>
             </nav>
         </header>
 
         <!-- Kandungan Utama -->
-        <main class="px-4 sm:px-6 max-w-6xl mx-auto mt-2">
-
-            <!-- =============================================================== -->
-            <!-- MODUL 1: KOS PRODUK SEUNIT                                      -->
+        <main class="px-3.5 sm:px-6 max-w-6xl mx-auto mt-1.5 sm:mt-2">
             <!-- =============================================================== -->
             <section id="panel-1" class="tab-animate">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-biru-50 border-2 border-biru-200 rounded-2xl p-3.5 sm:px-5">
@@ -633,16 +653,16 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Kolum Kiri: Borang Input (7 cols) -->
-                    <div class="lg:col-span-7 space-y-5 min-w-0">
+                    <div class="lg:col-span-7 space-y-4 sm:space-y-5 min-w-0">
 
                         <!-- Kad Pilihan Menu Produk (Dropdown + Tambah Menu) & Kuantiti -->
-                        <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-coklat-600">
-                            <div class="flex items-center justify-between mb-4">
-                                <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
-                                    <span class="bg-coklat-100 text-coklat-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">📦</span>
-                                    A. Pilih Produk &amp; Jumlah Pengeluaran
+                        <div class="cute-card rounded-3xl p-4 sm:p-6 border-l-4 sm:border-l-8 border-l-coklat-600">
+                            <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
+                                <h3 class="font-display font-bold text-base sm:text-lg text-coklat-900 flex items-center gap-2">
+                                    <span class="bg-coklat-100 text-coklat-800 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-sm sm:text-base shrink-0">📦</span>
+                                    <span>A. Produk &amp; Pengeluaran</span>
                                 </h3>
-                                <span class="text-[11px] font-bold text-coklat-600 bg-coklat-100 px-2.5 py-0.5 rounded-full">Wajib</span>
+                                <span class="text-[10px] sm:text-[11px] font-bold text-coklat-600 bg-coklat-100 px-2.5 py-0.5 rounded-full shrink-0">Wajib</span>
                             </div>
 
                             <div class="space-y-4">
@@ -736,27 +756,27 @@
                         </div>
 
                         <!-- 1. Kos Bahan Mentah (Senarai Item dengan Pilihan Bahagi Ikut Menu) -->
-                        <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-biru-600">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                                <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
-                                    <span class="bg-biru-100 text-biru-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">🥣</span>
-                                    B. Senarai Bahan Mentah (Sebulan)
+                        <div class="cute-card rounded-3xl p-4 sm:p-6 border-l-4 sm:border-l-8 border-l-biru-600">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                <h3 class="font-display font-bold text-base sm:text-lg text-coklat-900 flex items-center gap-2">
+                                    <span class="bg-biru-100 text-biru-800 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-sm sm:text-base shrink-0">🥣</span>
+                                    <span>B. Senarai Bahan Mentah (Sebulan)</span>
                                 </h3>
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
-                                        Jumlah Belian: <span id="mat-list-subtotal">RM 0.00</span>
+                                    <span class="text-[11px] sm:text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
+                                        Belian: <span id="mat-list-subtotal">RM 0.00</span>
                                     </span>
-                                    <span id="mat-share-badge" class="text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
-                                        Kos Menu Ini: <span id="mat-share-subtotal">RM 0.00</span>
+                                    <span id="mat-share-badge" class="text-[11px] sm:text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
+                                        Menu Ini: <span id="mat-share-subtotal">RM 0.00</span>
                                     </span>
                                 </div>
                             </div>
                             <p class="text-xs text-coklat-700 mb-3 leading-relaxed">
-                                Masukkan bahan mentah sebulan. Jika bahan tersebut <strong>dikongsi dengan menu lain</strong> (cth: minyak masak atau tepung), tukar lajur <strong>"Bahagi Menu"</strong> (cth: <code>÷ 3</code> menu). Jika khas untuk menu ini sahaja, biarkan <code>÷ 1</code>.
+                                Masukkan bahan mentah sebulan. Jika bahan tersebut <strong>dikongsi dengan menu lain</strong> (cth: minyak masak atau tepung), tukar lajur <strong>"Bahagi"</strong> (cth: <code>÷ 3</code> menu). Jika khas untuk menu ini sahaja, biarkan <code>÷ 1</code>.
                             </p>
 
-                            <!-- Header Lajur Kemas (Desktop) -->
-                            <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-2.5 pb-1.5 text-[11px] font-bold text-coklat-700 uppercase tracking-wider">
+                            <!-- Header Lajur Kemas (Desktop & iPad Mendatar) -->
+                            <div class="hidden md:grid md:grid-cols-12 gap-2 px-2.5 pb-1.5 text-[11px] font-bold text-coklat-700 uppercase tracking-wider">
                                 <div class="col-span-4">Nama Bahan</div>
                                 <div class="col-span-3 text-center">Unit &amp; Kuantiti</div>
                                 <div class="col-span-2 text-right">Harga Seunit</div>
@@ -768,25 +788,25 @@
 
                             <div class="pt-3.5">
                                 <button type="button" id="btn-add-mat"
-                                    class="btn-cute btn-biru-lembut px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                    class="btn-cute btn-biru-lembut w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-plus"></i> Tambah Bahan Mentah
                                 </button>
                             </div>
                         </div>
 
                         <!-- 2. Kos Buruh Langsung (Senarai Item Sahaja) -->
-                        <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-coklat-500">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
-                                    <span class="bg-coklat-100 text-coklat-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">👩‍🍳</span>
-                                    2. Senarai Kos Buruh Langsung Sebulan (RM)
+                        <div class="cute-card rounded-3xl p-4 sm:p-6 border-l-4 sm:border-l-8 border-l-coklat-500">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                <h3 class="font-display font-bold text-base sm:text-lg text-coklat-900 flex items-center gap-2">
+                                    <span class="bg-coklat-100 text-coklat-800 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-sm sm:text-base shrink-0">👩‍🍳</span>
+                                    <span>2. Kos Buruh Langsung Sebulan</span>
                                 </h3>
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
-                                        Jumlah Kedai: <span id="lab-list-subtotal">RM 0.00</span>
+                                    <span class="text-[11px] sm:text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
+                                        Kedai: <span id="lab-list-subtotal">RM 0.00</span>
                                     </span>
-                                    <span id="lab-share-badge" class="hidden text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
-                                        Bahagian Menu (<span id="lab-share-div">÷1</span>): <span id="lab-share-subtotal">RM 0.00</span>
+                                    <span id="lab-share-badge" class="hidden text-[11px] sm:text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
+                                        Menu (<span id="lab-share-div">÷1</span>): <span id="lab-share-subtotal">RM 0.00</span>
                                     </span>
                                 </div>
                             </div>
@@ -796,25 +816,25 @@
 
                             <div class="pt-3">
                                 <button type="button" id="btn-add-lab"
-                                    class="btn-cute btn-krim px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                    class="btn-cute btn-krim w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-plus"></i> Tambah Buruh
                                 </button>
                             </div>
                         </div>
 
                         <!-- 3. Kos Overhed Bulanan (Senarai Item) -->
-                        <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-biru-400">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
-                                    <span class="bg-biru-100 text-biru-800 w-8 h-8 rounded-lg flex items-center justify-center text-base">⚡</span>
-                                    3. Senarai Kos Overhed Bulanan (RM)
+                        <div class="cute-card rounded-3xl p-4 sm:p-6 border-l-4 sm:border-l-8 border-l-biru-400">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                                <h3 class="font-display font-bold text-base sm:text-lg text-coklat-900 flex items-center gap-2">
+                                    <span class="bg-biru-100 text-biru-800 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-sm sm:text-base shrink-0">⚡</span>
+                                    <span>3. Kos Overhed Bulanan (RM)</span>
                                 </h3>
                                 <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
-                                        Jumlah Kedai: <span id="ovh-list-subtotal">RM 0.00</span>
+                                    <span class="text-[11px] sm:text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
+                                        Kedai: <span id="ovh-list-subtotal">RM 0.00</span>
                                     </span>
-                                    <span id="ovh-share-badge" class="hidden text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
-                                        Bahagian Menu (<span id="ovh-share-div">÷1</span>): <span id="ovh-share-subtotal">RM 0.00</span>
+                                    <span id="ovh-share-badge" class="hidden text-[11px] sm:text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
+                                        Menu (<span id="ovh-share-div">÷1</span>): <span id="ovh-share-subtotal">RM 0.00</span>
                                     </span>
                                 </div>
                             </div>
@@ -824,7 +844,7 @@
 
                             <div class="pt-3">
                                 <button type="button" id="btn-add-ovh"
-                                    class="btn-cute btn-biru-lembut px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                    class="btn-cute btn-biru-lembut w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-plus"></i> Tambah Kos Overhed
                                 </button>
                             </div>
@@ -1698,12 +1718,12 @@
 
                 if (n === tabNum) {
                     panel.classList.remove('hidden');
-                    btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer';
-                    badge.className = 'w-11 h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 shadow-sm';
+                    btn.className = 'btn-cute group rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-center sm:text-left border-2 transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 bg-white border-biru-600 shadow-[0_5px_0_#1E3A8A] cursor-pointer min-w-0';
+                    badge.className = 'w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-biru-600 text-white font-display font-bold text-base sm:text-xl flex items-center justify-center shrink-0 shadow-sm';
                 } else {
                     panel.classList.add('hidden');
-                    btn.className = 'btn-cute group rounded-2xl p-3.5 sm:p-4 text-left border-2 transition-all flex items-center gap-3.5 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer';
-                    badge.className = 'w-11 h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-xl flex items-center justify-center shrink-0';
+                    btn.className = 'btn-cute group rounded-2xl p-2.5 sm:p-3.5 md:p-4 text-center sm:text-left border-2 transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 bg-white/90 border-coklat-200 shadow-[0_4px_0_#D6BC9C] hover:border-biru-400 cursor-pointer min-w-0';
+                    badge.className = 'w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-coklat-100 text-coklat-800 font-display font-bold text-base sm:text-xl flex items-center justify-center shrink-0';
                 }
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1969,21 +1989,26 @@
 
             state[listKey].forEach((item, index) => {
                 const row = document.createElement('div');
-                row.className = 'flex items-center gap-2';
+                row.className = 'bg-biru-50/40 border border-biru-200 rounded-2xl p-3 sm:p-2.5 flex flex-col sm:flex-row sm:items-center gap-2';
                 row.innerHTML = `
-                    <input type="text" data-field="name" placeholder="${placeholderText} #${index + 1}"
-                        value="${escapeHtml(item.name)}"
-                        class="cute-input flex-1 min-w-0 rounded-xl border border-coklat-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
-                    <div class="relative w-32 shrink-0">
-                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-biru-700">RM</span>
-                        <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
-                            value="${escapeHtml(item.cost)}"
-                            class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-9 pr-2.5 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                    <div class="flex-1 min-w-0">
+                        <label class="sm:hidden block text-[11px] font-bold text-coklat-700 mb-1">Perkara Kos</label>
+                        <input type="text" data-field="name" placeholder="${escapeHtml(placeholderText)} #${index + 1}"
+                            value="${escapeHtml(item.name)}"
+                            class="cute-input w-full rounded-xl border border-biru-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
                     </div>
-                    <button type="button" data-action="remove" title="Padam baris"
-                        class="w-8 h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
-                        <i class="fa-solid fa-trash-can text-xs"></i>
-                    </button>
+                    <div class="flex items-center gap-2 sm:w-44 shrink-0">
+                        <div class="relative flex-1">
+                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-biru-700">RM</span>
+                            <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
+                                value="${escapeHtml(item.cost)}"
+                                class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-9 pr-2.5 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                        </div>
+                        <button type="button" data-action="remove" title="Padam baris"
+                            class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
                 `;
 
                 row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
@@ -1991,7 +2016,7 @@
                 });
                 row.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
                     item.cost = e.target.value;
-                    onUpdate();
+                    if (typeof onUpdate === 'function') onUpdate();
                 });
                 row.querySelector('[data-action="remove"]').addEventListener('click', () => {
                     if (state[listKey].length > 1) {
@@ -2001,7 +2026,7 @@
                         item.cost = '';
                     }
                     renderSimpleCostList(containerId, listKey, placeholderText, onUpdate);
-                    onUpdate();
+                    if (typeof onUpdate === 'function') onUpdate();
                 });
 
                 container.appendChild(row);
@@ -2009,10 +2034,10 @@
         }
 
         function calculateTab1() {
-            const units = Math.max(1, parseInt(document.getElementById('p1-units').value, 10) || 1);
-            const unitLabel = (document.getElementById('p1-unit-label')?.value || '').trim() || 'Set';
+            const units = Math.max(1, parseInt(document.getElementById('p1-units')?.value, 10) || 1);
+            const unitLabel = (document.getElementById('p1-unit-label')?.value || 'Set').trim() || 'Set';
             const itemsPerSet = Math.max(1, parseInt(document.getElementById('p1-items-per-set')?.value, 10) || 1);
-            const subUnitLabel = (document.getElementById('p1-sub-unit-label')?.value || '').trim() || 'ketul';
+            const subUnitLabel = (document.getElementById('p1-sub-unit-label')?.value || 'ketul').trim() || 'ketul';
             const menuShareCount = Math.max(1, parseInt(document.getElementById('p1-menu-share-count')?.value, 10) || 1);
 
             state.unitLabel = unitLabel;
@@ -2023,155 +2048,147 @@
             const refEl = document.getElementById('p1-unit-label-ref');
             if (refEl) refEl.textContent = unitLabel;
 
-            const shareFormulaEl = document.getElementById('p1-share-formula-text');
-            if (shareFormulaEl) shareFormulaEl.textContent = `÷ ${menuShareCount} menu`;
+            const shareFormulaText = document.getElementById('p1-share-formula-text');
+            if (shareFormulaText) {
+                shareFormulaText.textContent = menuShareCount > 1 ? `÷ ${menuShareCount} menu` : '÷ 1 menu (100% menu ini)';
+            }
 
-            const rawMatTotal = state.materials.reduce((sum, item) => {
-                const qty = Math.max(0, parseFloat(item.qty) || 0);
-                const cost = Math.max(0, parseFloat(item.cost) || 0);
-                return sum + (qty * cost);
-            }, 0);
+            // 1. Jumlah Bahan Mentah (Belian keseluruhan vs Bahagian Menu Ini)
+            let matRawTotal = 0;
+            let matMenuTotal = 0;
+            state.materials.forEach(item => {
+                const q = Math.max(0, parseFloat(item.qty) || 0);
+                const c = Math.max(0, parseFloat(item.cost) || 0);
+                const s = Math.max(1, parseInt(item.shareMenu, 10) || 1);
+                const raw = q * c;
+                matRawTotal += raw;
+                matMenuTotal += (raw / s);
+            });
 
-            const itemSharedMatTotal = state.materials.reduce((sum, item) => {
-                const qty = Math.max(0, parseFloat(item.qty) || 0);
-                const cost = Math.max(0, parseFloat(item.cost) || 0);
-                const shareMenu = Math.max(1, parseInt(item.shareMenu, 10) || 1);
-                return sum + ((qty * cost) / shareMenu);
-            }, 0);
+            const matListSub = document.getElementById('mat-list-subtotal');
+            const matShareSub = document.getElementById('mat-share-subtotal');
+            if (matListSub) matListSub.textContent = formatRM(matRawTotal);
+            if (matShareSub) matShareSub.textContent = formatRM(matMenuTotal);
 
-            const rawLabTotal = state.labors.reduce((sum, item) => sum + getLaborItemMonthlyCost(item), 0);
-            const rawOvhTotal = state.overheads.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
+            // 2. Jumlah Kos Buruh Langsung Sebulan (Dibahagi bilangan menu kedai)
+            let labShopTotal = 0;
+            state.labors.forEach(item => {
+                labShopTotal += getLaborItemMonthlyCost(item);
+            });
+            const labMenuTotal = labShopTotal / menuShareCount;
 
-            const matTotal = itemSharedMatTotal / menuShareCount;
-            const labTotal = rawLabTotal / menuShareCount;
-            const ovhTotal = rawOvhTotal / menuShareCount;
-
-            const grandTotal = matTotal + labTotal + ovhTotal;
-            const unitCost = grandTotal / units;
-            const subUnitCost = unitCost / itemsPerSet;
-            state.calculatedUnitCost = unitCost;
-            state.calculatedMatUnitCost = matTotal / units;
-            state.calculatedOvhTotal = ovhTotal;
-
-            document.getElementById('mat-list-subtotal').textContent = formatRM(rawMatTotal);
-            document.getElementById('lab-list-subtotal').textContent = formatRM(rawLabTotal);
-            const ovhSubEl = document.getElementById('ovh-list-subtotal');
-            if (ovhSubEl) ovhSubEl.textContent = formatRM(rawOvhTotal);
-
-            const matShareBadge = document.getElementById('mat-share-badge');
+            const labListSub = document.getElementById('lab-list-subtotal');
             const labShareBadge = document.getElementById('lab-share-badge');
-            const ovhShareBadge = document.getElementById('ovh-share-badge');
-            const matNote = document.getElementById('res-mat-share-note');
-            const labNote = document.getElementById('res-lab-share-note');
-            const ovhNote = document.getElementById('res-ovh-share-note');
-
-            if (matShareBadge) {
-                matShareBadge.classList.remove('hidden');
-                document.getElementById('mat-share-subtotal').textContent = formatRM(matTotal);
-            }
-
-            if (menuShareCount > 1) {
-                if (labShareBadge) {
+            const labShareDiv = document.getElementById('lab-share-div');
+            const labShareSub = document.getElementById('lab-share-subtotal');
+            if (labListSub) labListSub.textContent = formatRM(labShopTotal);
+            if (labShareBadge && labShareDiv && labShareSub) {
+                if (menuShareCount > 1) {
                     labShareBadge.classList.remove('hidden');
-                    document.getElementById('lab-share-div').textContent = `÷${menuShareCount}`;
-                    document.getElementById('lab-share-subtotal').textContent = formatRM(labTotal);
-                }
-                if (ovhShareBadge) {
-                    ovhShareBadge.classList.remove('hidden');
-                    document.getElementById('ovh-share-div').textContent = `÷${menuShareCount}`;
-                    document.getElementById('ovh-share-subtotal').textContent = formatRM(ovhTotal);
-                }
-                if (matNote) matNote.textContent = `(÷ ${menuShareCount} menu)`;
-                if (labNote) labNote.textContent = `(÷ ${menuShareCount} menu)`;
-                if (ovhNote) ovhNote.textContent = `(÷ ${menuShareCount} menu)`;
-            } else {
-                if (labShareBadge) labShareBadge.classList.add('hidden');
-                if (ovhShareBadge) ovhShareBadge.classList.add('hidden');
-                if (matNote) matNote.textContent = '';
-                if (labNote) labNote.textContent = '';
-                if (ovhNote) ovhNote.textContent = '';
-            }
-
-            document.getElementById('res-mat-total').textContent = formatRM(matTotal);
-            document.getElementById('res-lab-total').textContent = formatRM(labTotal);
-            const resOvhEl = document.getElementById('res-ovh-total');
-            if (resOvhEl) resOvhEl.textContent = formatRM(ovhTotal);
-            document.getElementById('res-total-prod-cost').textContent = formatRM(grandTotal);
-            document.getElementById('res-units-display').textContent = `${units.toLocaleString('en-MY')} ${unitLabel}`;
-            document.getElementById('res-unit-cost').textContent = formatRM(unitCost);
-            document.getElementById('header-unit-cost').textContent = `${formatRM(unitCost)} / ${unitLabel}`;
-
-            const titleUnitEl = document.getElementById('res-unit-type-title');
-            const subUnitEl = document.getElementById('res-unit-type-sub');
-            const badgeEl = document.getElementById('res-sub-unit-badge');
-            const badgeTextEl = document.getElementById('res-sub-unit-text');
-
-            if (titleUnitEl) titleUnitEl.textContent = unitLabel;
-            if (subUnitEl) subUnitEl.textContent = unitLabel;
-            if (badgeEl && badgeTextEl) {
-                if (itemsPerSet > 1) {
-                    badgeEl.classList.remove('hidden');
-                    badgeTextEl.textContent = `1 ${unitLabel} = ${itemsPerSet} ${subUnitLabel} • Kos 1 ${subUnitLabel}: ${formatRM(subUnitCost)}`;
+                    labShareDiv.textContent = `÷${menuShareCount}`;
+                    labShareSub.textContent = formatRM(labMenuTotal);
                 } else {
-                    badgeEl.classList.add('hidden');
+                    labShareBadge.classList.add('hidden');
                 }
             }
 
-            if (grandTotal > 0) {
-                const pMat = (matTotal / grandTotal) * 100;
-                const pLab = (labTotal / grandTotal) * 100;
-                const pOvh = Math.max(0, 100 - pMat - pLab);
-                document.getElementById('bar-mat').style.width = `${pMat}%`;
-                document.getElementById('bar-lab').style.width = `${pLab}%`;
-                const barOvh = document.getElementById('bar-ovh');
-                if (barOvh) barOvh.style.width = `${pOvh}%`;
-            } else {
-                document.getElementById('bar-mat').style.width = '34%';
-                document.getElementById('bar-lab').style.width = '33%';
-                const barOvh = document.getElementById('bar-ovh');
-                if (barOvh) barOvh.style.width = '33%';
+            // 3. Jumlah Kos Overhed Bulanan (Dibahagi bilangan menu kedai)
+            let ovhShopTotal = 0;
+            state.overheads.forEach(item => {
+                ovhShopTotal += Math.max(0, parseFloat(item.cost) || 0);
+            });
+            const ovhMenuTotal = ovhShopTotal / menuShareCount;
+
+            const ovhListSub = document.getElementById('ovh-list-subtotal');
+            const ovhShareBadge = document.getElementById('ovh-share-badge');
+            const ovhShareDiv = document.getElementById('ovh-share-div');
+            const ovhShareSub = document.getElementById('ovh-share-subtotal');
+            if (ovhListSub) ovhListSub.textContent = formatRM(ovhShopTotal);
+            if (ovhShareBadge && ovhShareDiv && ovhShareSub) {
+                if (menuShareCount > 1) {
+                    ovhShareBadge.classList.remove('hidden');
+                    ovhShareDiv.textContent = `÷${menuShareCount}`;
+                    ovhShareSub.textContent = formatRM(ovhMenuTotal);
+                } else {
+                    ovhShareBadge.classList.add('hidden');
+                }
             }
 
-            const p2Fix = document.getElementById('p2-fixed-cost');
-            const p3Fix = document.getElementById('p3-fixed-cost');
-            const p2Var = document.getElementById('p2-var-cost');
-            const p3Var = document.getElementById('p3-var-cost');
-            const fixStr = ovhTotal > 0 ? ovhTotal.toFixed(2) : '';
-            const varStr = state.calculatedMatUnitCost > 0 ? state.calculatedMatUnitCost.toFixed(2) : '';
+            // 4. Jumlah Keseluruhan & Kos Produk Seunit
+            const grandTotalCost = matMenuTotal + labMenuTotal + ovhMenuTotal;
+            const unitCost = grandTotalCost / units;
+            const matUnitCost = matMenuTotal / units;
+            const subUnitCost = unitCost / itemsPerSet;
 
-            if (p2Fix) p2Fix.value = fixStr;
-            if (p3Fix) p3Fix.value = fixStr;
-            if (p2Var) p2Var.value = varStr;
-            if (p3Var) p3Var.value = varStr;
+            state.calculatedUnitCost = unitCost;
+            state.calculatedMatUnitCost = matUnitCost;
+            state.calculatedOvhTotal = ovhMenuTotal;
 
-            calculateTab2();
-            calculateTab3();
+            // Kemas kini paparan Ringkasan Kos & Header
+            const headerUnitCost = document.getElementById('header-unit-cost');
+            if (headerUnitCost) headerUnitCost.textContent = formatRM(unitCost);
+
+            const resTitle = document.getElementById('res-unit-type-title');
+            const resSub = document.getElementById('res-unit-type-sub');
+            const resCost = document.getElementById('res-unit-cost');
+            const resSubBadgeText = document.getElementById('res-sub-unit-text');
+            if (resTitle) resTitle.textContent = unitLabel;
+            if (resSub) resSub.textContent = unitLabel;
+            if (resCost) resCost.textContent = formatRM(unitCost);
+            if (resSubBadgeText) {
+                resSubBadgeText.textContent = `1 ${unitLabel} = ${itemsPerSet} ${subUnitLabel} • Kos 1 ${subUnitLabel}: ${formatRM(subUnitCost)}`;
+            }
+
+            const resMatTotal = document.getElementById('res-mat-total');
+            const resLabTotal = document.getElementById('res-lab-total');
+            const resOvhTotal = document.getElementById('res-ovh-total');
+            const resUnitsDisp = document.getElementById('res-units-display');
+            const resTotalProd = document.getElementById('res-total-prod-cost');
+
+            if (resMatTotal) resMatTotal.textContent = formatRM(matMenuTotal);
+            if (resLabTotal) resLabTotal.textContent = formatRM(labMenuTotal);
+            if (resOvhTotal) resOvhTotal.textContent = formatRM(ovhMenuTotal);
+            if (resUnitsDisp) resUnitsDisp.textContent = `${units} ${unitLabel}`;
+            if (resTotalProd) resTotalProd.textContent = formatRM(grandTotalCost);
+
+            const labShareNote = document.getElementById('res-lab-share-note');
+            const ovhShareNote = document.getElementById('res-ovh-share-note');
+            if (labShareNote) labShareNote.textContent = menuShareCount > 1 ? `(÷ ${menuShareCount} menu)` : '';
+            if (ovhShareNote) ovhShareNote.textContent = menuShareCount > 1 ? `(÷ ${menuShareCount} menu)` : '';
+
+            // Kemas kini bar komposisi kos
+            const barMat = document.getElementById('bar-mat');
+            const barLab = document.getElementById('bar-lab');
+            const barOvh = document.getElementById('bar-ovh');
+            if (barMat && barLab && barOvh) {
+                if (grandTotalCost > 0) {
+                    const pMat = (matMenuTotal / grandTotalCost) * 100;
+                    const pLab = (labMenuTotal / grandTotalCost) * 100;
+                    const pOvh = Math.max(0, 100 - pMat - pLab);
+                    barMat.style.width = `${pMat}%`;
+                    barLab.style.width = `${pLab}%`;
+                    barOvh.style.width = `${pOvh}%`;
+                } else {
+                    barMat.style.width = '34%';
+                    barLab.style.width = '33%';
+                    barOvh.style.width = '33%';
+                }
+            }
         }
 
-        // =================================================================
-        // SIMPAN, MUATKAN, EDIT & PADAM REKOD TERSIMPAN (CLOUD FIRESTORE)
-        // =================================================================
         async function saveCurrentRecord() {
-            if (!state.currentUser) {
-                showToast('Sila log masuk dahulu untuk menyimpan rekod ke awan.', '🔐', 'coklat');
-                return;
-            }
-
             calculateTab1();
             calculateTab2();
             calculateTab3();
 
-            const units = Math.max(1, parseInt(document.getElementById('p1-units').value, 10) || 1);
-            const sellingPrice = Math.max(0, parseFloat(document.getElementById('p2-selling-price').value) || 0);
-            const targetProfit = Math.max(0, parseFloat(document.getElementById('p3-target-profit').value) || 0);
-            const isUpdate = Boolean(state.editingFullRecordId);
-            const recordId = state.editingFullRecordId || ('rec-' + Date.now());
+            const units = Math.max(1, parseInt(document.getElementById('p1-units')?.value, 10) || 1);
+            const sellingPrice = Math.max(0, parseFloat(document.getElementById('p2-selling-price')?.value) || 0);
+            const targetProfit = Math.max(0, parseFloat(document.getElementById('p3-target-profit')?.value) || 0);
 
-            const recordPayload = {
-                id: recordId,
+            const recId = state.editingFullRecordId || ('rec-' + Date.now());
+            const recordObj = {
+                id: recId,
                 productName: state.productName || 'Produk / Servis Utama',
-                savedAt: new Date().toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' }),
-                timestamp: Date.now(),
                 units: units,
                 unitLabel: state.unitLabel || 'Set',
                 itemsPerSet: state.itemsPerSet || 5,
@@ -2181,98 +2198,82 @@
                 labors: JSON.parse(JSON.stringify(state.labors)),
                 overheads: JSON.parse(JSON.stringify(state.overheads)),
                 unitCost: state.calculatedUnitCost,
-                fixedCostTotal: state.calculatedFixedCost,
                 varCostTotal: state.calculatedVarCost,
+                fixedCostTotal: state.calculatedFixedCost,
                 sellingPrice: sellingPrice,
                 targetProfit: targetProfit,
                 tpmUnits: state.tpmUnits,
                 tpmRM: state.tpmRM,
                 targetUnits: state.targetUnits,
-                targetRM: state.targetRM
+                targetRM: state.targetRM,
+                savedAt: new Date().toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' }),
+                timestamp: Date.now()
             };
 
-            try {
-                if (state.currentUser.isGuest) {
-                    const idx = state.savedRecords.findIndex(r => r.id === recordId);
-                    if (idx >= 0) state.savedRecords[idx] = recordPayload;
-                    else state.savedRecords.unshift(recordPayload);
-                    updateSavedCountBadge();
-                    state.editingFullRecordId = null;
-                    showToast(`Rekod "${recordPayload.productName}" disimpan dalam Mod Pratonton!`, '🧪', 'biru');
-                    return;
+            state.editingFullRecordId = null;
+
+            if (state.currentUser && !state.currentUser.isGuest) {
+                try {
+                    await setDoc(doc(db, 'users', state.currentUser.uid, 'records', recId), recordObj);
+                    showToast(`Rekod "${recordObj.productName}" disimpan ke awan!`, '☁️', 'biru');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal menyimpan rekod ke awan.', '⚠️', 'coklat');
                 }
-                await setDoc(doc(db, 'users', state.currentUser.uid, 'records', recordId), recordPayload);
-                state.editingFullRecordId = null;
-                if (isUpdate) {
-                    showToast(`Rekod "${recordPayload.productName}" berjaya dikemas kini di awan!`, '✅', 'biru');
+            } else {
+                const existingIdx = state.savedRecords.findIndex(r => r.id === recId);
+                if (existingIdx >= 0) {
+                    state.savedRecords[existingIdx] = recordObj;
                 } else {
-                    showToast(`Rekod "${recordPayload.productName}" berjaya disimpan ke awan!`, '☁️', 'biru');
+                    state.savedRecords.unshift(recordObj);
                 }
-            } catch (err) {
-                console.error('Save record error:', err);
-                showToast('Gagal menyimpan rekod ke awan. Sila semak sambungan internet.', '⚠️', 'coklat');
+                updateSavedCountBadge();
+                showToast(`Rekod "${recordObj.productName}" disimpan! (Log masuk untuk simpanan kekal di awan)`, '💾', 'biru');
             }
         }
 
         function renderSavedRecordsList() {
             const container = document.getElementById('saved-records-list');
             if (!container) return;
+            container.innerHTML = '';
 
             if (!state.savedRecords || state.savedRecords.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-10 px-4 bg-coklat-50/70 rounded-2xl border-2 border-dashed border-coklat-300">
+                    <div class="text-center py-10 px-4 bg-coklat-50/70 rounded-2xl border border-dashed border-coklat-300">
                         <div class="text-4xl mb-2">📭</div>
-                        <h4 class="font-display font-bold text-base text-coklat-900">Tiada Rekod Tersimpan Lagi</h4>
-                        <p class="text-xs text-coklat-600 mt-1">Tekan butang <strong>"💾 Simpan Rekod"</strong> selepas membuat kiraan untuk menyimpannya di sini.</p>
+                        <p class="font-display font-bold text-base text-coklat-800">Belum Ada Rekod Tersimpan</p>
+                        <p class="text-xs text-coklat-600 mt-1">Tekan butang <strong>"💾 Simpan"</strong> selepas membuat kiraan untuk menyimpannya di sini.</p>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = '';
             state.savedRecords.forEach(rec => {
                 const card = document.createElement('div');
-                card.className = 'bg-white border-2 border-coklat-200 hover:border-biru-300 rounded-2xl p-4 transition shadow-sm';
+                card.className = 'bg-white border-2 border-coklat-200 hover:border-biru-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition';
                 card.innerHTML = `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <h4 class="font-display font-bold text-base text-coklat-900 truncate">${escapeHtml(rec.productName)}</h4>
-                                <span class="text-[11px] font-bold bg-coklat-100 text-coklat-700 px-2 py-0.5 rounded-full">${escapeHtml(rec.savedAt || '')}</span>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 text-xs">
-                                <div class="bg-biru-50 px-2.5 py-1.5 rounded-xl border border-biru-100">
-                                    <span class="block text-[10px] text-biru-700 font-bold">Kos Seunit</span>
-                                    <span class="font-extrabold text-biru-900">${formatRM(rec.unitCost)}</span>
-                                </div>
-                                <div class="bg-coklat-50 px-2.5 py-1.5 rounded-xl border border-coklat-200">
-                                    <span class="block text-[10px] text-coklat-700 font-bold">Harga Jual</span>
-                                    <span class="font-extrabold text-coklat-900">${formatRM(rec.sellingPrice)}</span>
-                                </div>
-                                <div class="bg-biru-50 px-2.5 py-1.5 rounded-xl border border-biru-100">
-                                    <span class="block text-[10px] text-biru-700 font-bold">TPM</span>
-                                    <span class="font-extrabold text-biru-900">${rec.tpmUnits || 0} Unit</span>
-                                </div>
-                                <div class="bg-coklat-50 px-2.5 py-1.5 rounded-xl border border-coklat-200">
-                                    <span class="block text-[10px] text-coklat-700 font-bold">Sasaran (${formatRM(rec.targetProfit)})</span>
-                                    <span class="font-extrabold text-coklat-900">${rec.targetUnits || 0} Unit</span>
-                                </div>
-                            </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h4 class="font-display font-bold text-base text-coklat-900 truncate">${escapeHtml(rec.productName)}</h4>
+                            <span class="text-[11px] font-bold bg-biru-100 text-biru-800 px-2 py-0.5 rounded-full">
+                                Kos: ${formatRM(rec.unitCost)} / ${escapeHtml(rec.unitLabel || 'Set')}
+                            </span>
                         </div>
-
-                        <div class="flex sm:flex-col items-center justify-end gap-1.5 shrink-0">
-                            <button type="button" data-action="load" class="btn-cute btn-biru px-3 py-1.5 rounded-xl font-bold text-xs w-full cursor-pointer">
-                                Muatkan 📥
-                            </button>
-                            <div class="flex items-center gap-1.5 w-full">
-                                <button type="button" data-action="edit" class="btn-cute btn-biru-lembut px-2.5 py-1.5 rounded-xl font-bold text-xs flex-1 cursor-pointer">
-                                    ✏️ Edit
-                                </button>
-                                <button type="button" data-action="delete" class="btn-cute btn-krim px-2.5 py-1.5 rounded-xl font-bold text-xs cursor-pointer" title="Padam Rekod">
-                                    🗑️
-                                </button>
-                            </div>
-                        </div>
+                        <p class="text-xs text-coklat-600 mt-1">
+                            Pengeluaran: <strong>${rec.units || 1} ${escapeHtml(rec.unitLabel || 'Set')}</strong> • Harga Jual: <strong>${formatRM(rec.sellingPrice || 0)}</strong> • TPM: <strong>${rec.tpmUnits || 0} unit</strong>
+                        </p>
+                        <p class="text-[11px] text-coklat-500 mt-0.5">Disimpan: ${escapeHtml(rec.savedAt || '')}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-action="load" class="btn-cute btn-biru px-3 py-2 rounded-xl font-bold text-xs cursor-pointer">
+                            Muatkan 📥
+                        </button>
+                        <button type="button" data-action="edit" class="btn-cute btn-krim px-3 py-2 rounded-xl font-bold text-xs cursor-pointer">
+                            Edit ✏️
+                        </button>
+                        <button type="button" data-action="delete" title="Padam Rekod" class="btn-cute btn-coklat px-3 py-2 rounded-xl font-bold text-xs cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
                     </div>
                 `;
 
