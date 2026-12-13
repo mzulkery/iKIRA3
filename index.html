@@ -53,10 +53,15 @@
     </script>
 
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
             background: linear-gradient(135deg, #EFF6FF 0%, #FAF6F0 52%, #DBEAFE 100%);
             min-height: 100vh;
             color: #451A03;
+            margin: 0;
         }
 
         /* Butang Comel Kesan Tekan 3D (Biru & Coklat Sahaja) */
@@ -628,7 +633,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Kolum Kiri: Borang Input (7 cols) -->
-                    <div class="lg:col-span-7 space-y-5">
+                    <div class="lg:col-span-7 space-y-5 min-w-0">
 
                         <!-- Kad Pilihan Menu Produk (Dropdown + Tambah Menu) & Kuantiti -->
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-coklat-600">
@@ -828,7 +833,7 @@
                     </div>
 
                     <!-- Kolum Kanan: Kad Keputusan & Visual (5 cols) -->
-                    <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-5">
+                    <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-5 min-w-0">
                         <div class="cute-card rounded-3xl p-6 bg-gradient-to-br from-white via-biru-50/60 to-coklat-50/80 border-2 border-coklat-300">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="bg-biru-100 text-biru-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide border border-biru-200">
@@ -939,7 +944,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Kolum Kiri: Input TPM (6 cols) -->
-                    <div class="lg:col-span-6 space-y-5">
+                    <div class="lg:col-span-6 space-y-5 min-w-0">
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-coklat-600 space-y-5">
 
                             <!-- 1. Kos Tetap Bulanan -->
@@ -1007,7 +1012,7 @@
                     </div>
 
                     <!-- Kolum Kanan: Keputusan TPM (6 cols) -->
-                    <div class="lg:col-span-6 space-y-5">
+                    <div class="lg:col-span-6 space-y-5 min-w-0">
                         <div class="cute-card rounded-3xl p-6 bg-gradient-to-br from-white via-coklat-50/70 to-biru-50/60 border-2 border-coklat-300">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="bg-coklat-100 text-coklat-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide border border-coklat-300">
@@ -1101,7 +1106,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Kolum Kiri: Input Sasaran Untung (6 cols) -->
-                    <div class="lg:col-span-6 space-y-5">
+                    <div class="lg:col-span-6 space-y-5 min-w-0">
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-biru-600 space-y-4">
 
                             <!-- Sasaran Untung Diingini -->
@@ -1182,7 +1187,7 @@
                     </div>
 
                     <!-- Kolum Kanan: Kad Keputusan Sasaran Untung (6 cols) -->
-                    <div class="lg:col-span-6 space-y-5">
+                    <div class="lg:col-span-6 space-y-5 min-w-0">
                         <div class="cute-card rounded-3xl p-6 bg-gradient-to-br from-white via-biru-50/60 to-coklat-50/70 border-2 border-biru-300">
                             <div class="flex items-center justify-between mb-4">
                                 <span class="bg-biru-100 text-biru-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide border border-biru-200">
@@ -1414,32 +1419,29 @@
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateY(6px)';
                 toast.style.transition = 'all 0.25s ease';
-                setTimeout(() => toast.remove(), 260);
+                setTimeout(() => toast.remove(), 250);
             }, 3400);
         }
 
-        function showAuthError(msg, isUnauthorizedDomain = false) {
+        function showAuthError(msg, suggestRegister = false) {
             const box = document.getElementById('auth-error-box');
             const text = document.getElementById('auth-error-text');
-            const domainHelper = document.getElementById('auth-domain-helper');
-            const originCode = document.getElementById('current-origin-code');
             if (!box || !text) return;
             if (!msg) {
                 box.classList.add('hidden');
-                text.textContent = '';
-                if (domainHelper) domainHelper.classList.add('hidden');
+                text.innerHTML = '';
             } else {
-                text.textContent = msg;
-                box.classList.remove('hidden');
-                if (domainHelper && originCode) {
-                    if (isUnauthorizedDomain) {
-                        const host = window.location.hostname || window.location.origin;
-                        originCode.textContent = host;
-                        domainHelper.classList.remove('hidden');
-                    } else {
-                        domainHelper.classList.add('hidden');
-                    }
+                text.innerHTML = escapeHtml(msg);
+                if (suggestRegister) {
+                    const quickBtn = document.createElement('button');
+                    quickBtn.type = 'button';
+                    quickBtn.className = 'mt-2 inline-flex items-center gap-1.5 bg-biru-600 hover:bg-biru-700 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold shadow-sm transition cursor-pointer';
+                    quickBtn.textContent = '✨ Daftar Akaun Baharu Sekarang';
+                    quickBtn.addEventListener('click', () => setAuthMode('register'));
+                    text.appendChild(document.createElement('br'));
+                    text.appendChild(quickBtn);
                 }
+                box.classList.remove('hidden');
             }
         }
 
@@ -1459,7 +1461,7 @@
                 case 'auth/too-many-requests':
                     return 'Terlalu banyak cubaan log masuk. Sila tunggu sebentar dan cuba lagi.';
                 case 'auth/unauthorized-domain':
-                    return `Domain (${currentHost}) belum didaftarkan di Firebase Console > Authentication > Settings > Authorized domains. Salin domain di bawah dan tambah di Firebase, atau gunakan Mod Pratonton.`;
+                    return `Domain (${currentHost}) belum didaftarkan di Firebase Console > Authentication > Settings > Authorized domains.`;
                 case 'auth/network-request-failed':
                     return 'Tiada sambungan internet. Sila semak rangkaian anda.';
                 case 'auth/popup-closed-by-user':
@@ -1639,9 +1641,9 @@
             const statusBadge = document.getElementById('auth-status-badge');
 
             if (nameEl) nameEl.textContent = bizName;
-            if (subEl) subEl.textContent = isGuest ? 'Mod Pratonton Tempatan (Sandbox)' : (user.email || 'Akaun Awan iKIRA3');
+            if (subEl) subEl.textContent = user.email || 'Akaun Awan iKIRA3';
             if (statusBadge) {
-                statusBadge.textContent = isGuest ? '🧪 Mod Pratonton' : '☁️ Cloud Aktif';
+                statusBadge.textContent = '☁️ Cloud Aktif';
             }
             if (avatarEl) {
                 if (user.photoURL) {
@@ -2757,12 +2759,20 @@
                             showToast('Berjaya log masuk ke akaun awan anda!', '🎉', 'biru');
                         }
                     } catch (err) {
-                        if (err.code === 'auth/unauthorized-domain') {
-                            console.warn('Domain belum didaftarkan di Firebase Authorized domains:', window.location.hostname || window.location.origin);
-                        } else {
+                        const expectedUserErrors = [
+                            'auth/invalid-credential',
+                            'auth/wrong-password',
+                            'auth/user-not-found',
+                            'auth/invalid-email',
+                            'auth/email-already-in-use',
+                            'auth/weak-password',
+                            'auth/unauthorized-domain'
+                        ];
+                        if (!expectedUserErrors.includes(err.code)) {
                             console.error('Auth error:', err);
                         }
-                        showAuthError(translateFirebaseError(err.code));
+                        const shouldSuggestRegister = state.authMode === 'login' && (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found');
+                        showAuthError(translateFirebaseError(err.code), shouldSuggestRegister);
                     } finally {
                         submitBtn.disabled = false;
                         submitText.textContent = originalText;
