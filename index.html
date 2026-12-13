@@ -739,10 +739,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- 1. Kos Bahan Mentah (Senarai Item Sahaja) -->
+                        <!-- 1. Kos Bahan Mentah (Senarai Item dengan Pilihan Bahagi Ikut Menu) -->
                         <div class="cute-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-biru-600">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                                 <h3 class="font-display font-bold text-lg text-coklat-900 flex items-center gap-2">
@@ -751,21 +748,24 @@
                                 </h3>
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <span class="text-xs font-bold text-coklat-800 bg-coklat-100 px-2.5 py-1 rounded-xl border border-coklat-300">
-                                        Jumlah Kedai: <span id="mat-list-subtotal">RM 0.00</span>
+                                        Jumlah Belian: <span id="mat-list-subtotal">RM 0.00</span>
                                     </span>
-                                    <span id="mat-share-badge" class="hidden text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
-                                        Bahagian Menu (<span id="mat-share-div">÷1</span>): <span id="mat-share-subtotal">RM 0.00</span>
+                                    <span id="mat-share-badge" class="text-xs font-extrabold text-biru-900 bg-biru-100 px-2.5 py-1 rounded-xl border border-biru-300">
+                                        Kos Menu Ini: <span id="mat-share-subtotal">RM 0.00</span>
                                     </span>
                                 </div>
                             </div>
-                            <p class="text-xs text-coklat-600 mb-3">Masukkan bahan mentah yang dibeli untuk pengeluaran sebulan (akan dibahagi dengan bilangan menu kedai).</p>
+                            <p class="text-xs text-coklat-700 mb-3 leading-relaxed">
+                                Masukkan bahan mentah sebulan. Jika bahan tersebut <strong>dikongsi dengan menu lain</strong> (cth: minyak masak atau tepung), tukar lajur <strong>"Bahagi Menu"</strong> (cth: <code>÷ 3</code> menu). Jika khas untuk menu ini sahaja, biarkan <code>÷ 1</code>.
+                            </p>
 
                             <!-- Header Lajur Kemas (Desktop) -->
-                            <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-2.5 pb-1.5 text-[11px] font-bold text-coklat-600 uppercase tracking-wider">
-                                <div class="col-span-5">Nama Bahan</div>
+                            <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-2.5 pb-1.5 text-[11px] font-bold text-coklat-700 uppercase tracking-wider">
+                                <div class="col-span-4">Nama Bahan</div>
                                 <div class="col-span-3 text-center">Unit &amp; Kuantiti</div>
                                 <div class="col-span-2 text-right">Harga Seunit</div>
-                                <div class="col-span-2 text-right">Jumlah</div>
+                                <div class="col-span-1 text-center" title="Bilangan menu yang berkongsi bahan ini">Bahagi</div>
+                                <div class="col-span-2 text-right">Kos Menu Ini</div>
                             </div>
 
                             <div id="material-rows" class="space-y-2.5"></div>
@@ -1362,8 +1362,8 @@
             menus: [...DEFAULT_MENUS],
             savedRecords: [],
             materials: [
-                { id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' },
-                { id: 2, name: '', qty: '1', unit: 'Ktt', cost: '' }
+                { id: 1, name: '', qty: '1', unit: 'Ktt', cost: '', shareMenu: '1' },
+                { id: 2, name: '', qty: '1', unit: 'Ktt', cost: '', shareMenu: '1' }
             ],
             labors: [
                 { id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }
@@ -1737,42 +1737,86 @@
             state.materials.forEach((item, index) => {
                 const qty = Math.max(0, parseFloat(item.qty) || 0);
                 const unitCost = Math.max(0, parseFloat(item.cost) || 0);
-                const lineTotal = qty * unitCost;
+                const shareMenu = Math.max(1, parseInt(item.shareMenu, 10) || 1);
+                const rawLineTotal = qty * unitCost;
+                const menuLineTotal = rawLineTotal / shareMenu;
                 const unitLabel = item.unit !== undefined ? item.unit : 'Ktt';
 
                 const row = document.createElement('div');
                 row.className = 'bg-biru-50/40 border border-biru-200 rounded-2xl p-2.5 sm:grid sm:grid-cols-12 sm:items-center flex flex-col gap-2';
                 row.innerHTML = `
-                    <div class="sm:col-span-5">
-                        <input type="text" data-field="name" placeholder="Nama bahan #${index + 1} (cth: Ayam / Tepung)"
+                    <div class="sm:col-span-4">
+                        <label class="sm:hidden block text-[10px] font-bold text-coklat-700 mb-0.5">Nama Bahan</label>
+                        <input type="text" data-field="name" placeholder="Bahan #${index + 1} (cth: Ayam / Minyak)"
                             value="${escapeHtml(item.name)}"
                             class="cute-input w-full rounded-xl border border-biru-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-coklat-900">
                     </div>
-                    <div class="sm:col-span-3 flex items-center rounded-xl border border-coklat-200 bg-white overflow-hidden" title="Unit & Kuantiti">
-                        <input type="text" data-field="unit" maxlength="6" placeholder="Ktt"
-                            value="${escapeHtml(unitLabel)}"
-                            title="Klik untuk tukar unit (cth: Ktt, kg, g, L, pek)"
-                            class="w-12 bg-coklat-100/90 hover:bg-coklat-200 focus:bg-biru-100 border-r border-coklat-200 px-1 py-2 text-[11px] font-extrabold text-coklat-800 text-center focus:outline-none">
-                        <input type="number" data-field="qty" min="0" step="any" placeholder="1"
-                            value="${escapeHtml(item.qty)}"
-                            class="cute-input w-full px-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right focus:shadow-none">
+                    <div class="sm:col-span-3">
+                        <label class="sm:hidden block text-[10px] font-bold text-coklat-700 mb-0.5">Unit &amp; Kuantiti</label>
+                        <div class="flex items-center rounded-xl border border-coklat-200 bg-white overflow-hidden" title="Unit & Kuantiti">
+                            <input type="text" data-field="unit" maxlength="6" placeholder="Ktt"
+                                value="${escapeHtml(unitLabel)}"
+                                title="Klik untuk tukar unit (cth: Ktt, kg, g, L, pek)"
+                                class="w-11 bg-coklat-100/90 hover:bg-coklat-200 focus:bg-biru-100 border-r border-coklat-200 px-1 py-2 text-[11px] font-extrabold text-coklat-800 text-center focus:outline-none">
+                            <input type="number" data-field="qty" min="0" step="any" placeholder="1"
+                                value="${escapeHtml(item.qty)}"
+                                class="cute-input w-full px-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right focus:shadow-none">
+                        </div>
                     </div>
-                    <div class="sm:col-span-2 relative" title="Harga Seunit (RM)">
-                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-biru-700">RM</span>
-                        <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
-                            value="${escapeHtml(item.cost)}"
-                            class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-7 pr-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                    <div class="sm:col-span-2">
+                        <label class="sm:hidden block text-[10px] font-bold text-coklat-700 mb-0.5">Harga Seunit (RM)</label>
+                        <div class="relative" title="Harga Seunit (RM)">
+                            <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-biru-700">RM</span>
+                            <input type="number" data-field="cost" min="0" step="0.01" placeholder="0.00"
+                                value="${escapeHtml(item.cost)}"
+                                class="cute-input w-full rounded-xl border border-biru-200 bg-white pl-7 pr-2 py-2 text-xs sm:text-sm font-bold text-coklat-900 text-right">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-1">
+                        <label class="sm:hidden block text-[10px] font-bold text-coklat-700 mb-0.5">Bahagi Ikut Menu (1 = Khas menu ini sahaja)</label>
+                        <div class="flex items-center rounded-xl border border-coklat-300 bg-coklat-50 overflow-hidden" title="Bahagi kos bahan ini dengan bilangan menu yang menggunakannya (1 = khas untuk menu ini sahaja)">
+                            <span class="pl-1.5 text-[11px] font-extrabold text-coklat-700 select-none">÷</span>
+                            <input type="number" data-field="shareMenu" min="1" step="1" placeholder="1"
+                                value="${escapeHtml(shareMenu)}"
+                                class="cute-input w-full bg-transparent px-1 py-2 text-xs sm:text-sm font-extrabold text-coklat-900 text-center focus:shadow-none">
+                        </div>
                     </div>
                     <div class="sm:col-span-2 flex items-center justify-between sm:justify-end gap-1.5">
-                        <span data-line-total class="text-xs font-extrabold text-biru-900 bg-biru-100 px-2 py-2 rounded-xl border border-biru-200 flex-1 sm:flex-initial text-right truncate">
-                            ${formatRM(lineTotal)}
-                        </span>
+                        <div class="flex-1 sm:flex-initial text-right">
+                            <span data-line-total class="block text-xs font-extrabold text-biru-900 bg-biru-100 px-2 py-2 rounded-xl border border-biru-200 truncate">
+                                ${formatRM(menuLineTotal)}
+                            </span>
+                            <span data-share-hint class="${shareMenu > 1 ? 'block' : 'hidden'} text-[10px] font-bold text-coklat-600 pr-1 mt-0.5">
+                                Asal ${formatRM(rawLineTotal)} ÷ ${shareMenu}
+                            </span>
+                        </div>
                         <button type="button" data-action="remove" title="Padam baris"
                             class="w-8 h-8 rounded-xl bg-white hover:bg-coklat-100 text-coklat-600 hover:text-coklat-900 border border-coklat-200 flex items-center justify-center shrink-0 cursor-pointer">
                             <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
                     </div>
                 `;
+
+                const updateRowPreview = () => {
+                    const q = Math.max(0, parseFloat(item.qty) || 0);
+                    const c = Math.max(0, parseFloat(item.cost) || 0);
+                    const s = Math.max(1, parseInt(item.shareMenu, 10) || 1);
+                    const raw = q * c;
+                    const shared = raw / s;
+                    row.querySelector('[data-line-total]').textContent = formatRM(shared);
+                    const hintEl = row.querySelector('[data-share-hint]');
+                    if (hintEl) {
+                        if (s > 1) {
+                            hintEl.textContent = `Asal ${formatRM(raw)} ÷ ${s}`;
+                            hintEl.classList.remove('hidden');
+                            hintEl.classList.add('block');
+                        } else {
+                            hintEl.classList.add('hidden');
+                            hintEl.classList.remove('block');
+                        }
+                    }
+                    calculateTab1();
+                };
 
                 row.querySelector('[data-field="name"]').addEventListener('input', (e) => {
                     item.name = e.target.value;
@@ -1782,17 +1826,15 @@
                 });
                 row.querySelector('[data-field="qty"]').addEventListener('input', (e) => {
                     item.qty = e.target.value;
-                    const q = Math.max(0, parseFloat(item.qty) || 0);
-                    const c = Math.max(0, parseFloat(item.cost) || 0);
-                    row.querySelector('[data-line-total]').textContent = formatRM(q * c);
-                    calculateTab1();
+                    updateRowPreview();
                 });
                 row.querySelector('[data-field="cost"]').addEventListener('input', (e) => {
                     item.cost = e.target.value;
-                    const q = Math.max(0, parseFloat(item.qty) || 0);
-                    const c = Math.max(0, parseFloat(item.cost) || 0);
-                    row.querySelector('[data-line-total]').textContent = formatRM(q * c);
-                    calculateTab1();
+                    updateRowPreview();
+                });
+                row.querySelector('[data-field="shareMenu"]').addEventListener('input', (e) => {
+                    item.shareMenu = e.target.value;
+                    updateRowPreview();
                 });
                 row.querySelector('[data-action="remove"]').addEventListener('click', () => {
                     if (state.materials.length > 1) {
@@ -1802,6 +1844,7 @@
                         item.qty = '1';
                         item.unit = 'Ktt';
                         item.cost = '';
+                        item.shareMenu = '1';
                     }
                     renderMaterialRows();
                     calculateTab1();
@@ -1996,10 +2039,17 @@
                 return sum + (qty * cost);
             }, 0);
 
+            const itemSharedMatTotal = state.materials.reduce((sum, item) => {
+                const qty = Math.max(0, parseFloat(item.qty) || 0);
+                const cost = Math.max(0, parseFloat(item.cost) || 0);
+                const shareMenu = Math.max(1, parseInt(item.shareMenu, 10) || 1);
+                return sum + ((qty * cost) / shareMenu);
+            }, 0);
+
             const rawLabTotal = state.labors.reduce((sum, item) => sum + getLaborItemMonthlyCost(item), 0);
             const rawOvhTotal = state.overheads.reduce((sum, item) => sum + Math.max(0, parseFloat(item.cost) || 0), 0);
 
-            const matTotal = rawMatTotal / menuShareCount;
+            const matTotal = itemSharedMatTotal / menuShareCount;
             const labTotal = rawLabTotal / menuShareCount;
             const ovhTotal = rawOvhTotal / menuShareCount;
 
@@ -2022,12 +2072,12 @@
             const labNote = document.getElementById('res-lab-share-note');
             const ovhNote = document.getElementById('res-ovh-share-note');
 
+            if (matShareBadge) {
+                matShareBadge.classList.remove('hidden');
+                document.getElementById('mat-share-subtotal').textContent = formatRM(matTotal);
+            }
+
             if (menuShareCount > 1) {
-                if (matShareBadge) {
-                    matShareBadge.classList.remove('hidden');
-                    document.getElementById('mat-share-div').textContent = `÷${menuShareCount}`;
-                    document.getElementById('mat-share-subtotal').textContent = formatRM(matTotal);
-                }
                 if (labShareBadge) {
                     labShareBadge.classList.remove('hidden');
                     document.getElementById('lab-share-div').textContent = `÷${menuShareCount}`;
@@ -2042,7 +2092,6 @@
                 if (labNote) labNote.textContent = `(÷ ${menuShareCount} menu)`;
                 if (ovhNote) ovhNote.textContent = `(÷ ${menuShareCount} menu)`;
             } else {
-                if (matShareBadge) matShareBadge.classList.add('hidden');
                 if (labShareBadge) labShareBadge.classList.add('hidden');
                 if (ovhShareBadge) ovhShareBadge.classList.add('hidden');
                 if (matNote) matNote.textContent = '';
@@ -2269,7 +2318,7 @@
 
             state.materials = Array.isArray(rec.materials) && rec.materials.length > 0
                 ? JSON.parse(JSON.stringify(rec.materials))
-                : [{ id: 1, name: '', qty: '1', unit: 'Ktt', cost: '' }];
+                : [{ id: 1, name: '', qty: '1', unit: 'Ktt', cost: '', shareMenu: '1' }];
             state.labors = Array.isArray(rec.labors) && rec.labors.length > 0
                 ? JSON.parse(JSON.stringify(rec.labors))
                 : [{ id: 1, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }];
@@ -2389,8 +2438,8 @@
                 if (shareEl) shareEl.value = 1;
 
                 state.materials = [
-                    { id: Date.now() + 1, name: '', qty: '1', unit: 'Ktt', cost: '' },
-                    { id: Date.now() + 2, name: '', qty: '1', unit: 'Ktt', cost: '' }
+                    { id: Date.now() + 1, name: '', qty: '1', unit: 'Ktt', cost: '', shareMenu: '1' },
+                    { id: Date.now() + 2, name: '', qty: '1', unit: 'Ktt', cost: '', shareMenu: '1' }
                 ];
                 state.labors = [
                     { id: Date.now() + 3, name: '', mode: 'direct', cost: '', hours: '', rate: '', days: '26' }
@@ -2884,7 +2933,7 @@
             }
 
             document.getElementById('btn-add-mat').addEventListener('click', () => {
-                state.materials.push({ id: Date.now() + Math.random(), name: '', qty: '1', unit: 'Ktt', cost: '' });
+                state.materials.push({ id: Date.now() + Math.random(), name: '', qty: '1', unit: 'Ktt', cost: '', shareMenu: '1' });
                 renderMaterialRows();
                 calculateTab1();
             });
@@ -3011,11 +3060,11 @@
                     document.getElementById('p1-items-per-set').value = 5;
                     document.getElementById('p1-sub-unit-label').value = 'ketul';
                     const shareInput = document.getElementById('p1-menu-share-count');
-                    if (shareInput) shareInput.value = 4;
+                    if (shareInput) shareInput.value = 1;
                     state.materials = [
-                        { id: 101, name: 'Ayam Potong Segar', qty: '150', unit: 'ekor', cost: '14.50' },
-                        { id: 102, name: 'Tepung Goreng & Rempah', qty: '25', unit: 'kg', cost: '6.80' },
-                        { id: 103, name: 'Minyak Masak & Sos', qty: '15', unit: 'botol', cost: '13.00' }
+                        { id: 101, name: 'Ayam Potong Segar', qty: '150', unit: 'ekor', cost: '14.50', shareMenu: '1' },
+                        { id: 102, name: 'Tepung Goreng & Rempah', qty: '25', unit: 'kg', cost: '6.80', shareMenu: '2' },
+                        { id: 103, name: 'Minyak Masak & Sos', qty: '15', unit: 'botol', cost: '13.00', shareMenu: '3' }
                     ];
                     state.labors = [
                         { id: 201, name: 'Tukang Goreng & Bungkus', mode: 'direct', cost: '1500', hours: '', rate: '', days: '26' }
